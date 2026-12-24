@@ -1,0 +1,23 @@
+{
+  "name": "postgre-sql",
+  "version": "1.0.0",
+  "description": "this is a test project for using PostgreSQL in expressJs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hadi-xp/postgre-sql.git"
+  },
+  "author": "hadi-bahadori",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Hadi-xp/postgre-sql/issues"
+  },
+  "homepage": "https://github.com/Hadi-xp/postgre-sql#readme",
+  "dependencies": {
+    "express": "^5.3.0",
+    "pg": "^8.23.1"
+  }
+}
