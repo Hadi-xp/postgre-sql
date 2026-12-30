@@ -3,6 +3,9 @@ const { connectDB } = require('./DB')
 const app = express();
 app.use(express.json());
 
+const userRoute = require('./userRoute');
+app.use('/users',userRoute);
+
 
 
 const startServer = async () => {
