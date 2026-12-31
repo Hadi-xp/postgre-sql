@@ -34,16 +34,47 @@ userRouter.get('/users',async (req,res)=>{
     try {
         const result = await pool.query(
             `
-            SELECT * FROM users`
+            SELECT * FROM users ORDER BY name`
         )
         res.status(200).json({
             message:'all users',
             users:result.rows
         })
     } catch (error) {
+        return res.status(500).json({
+            message:'interval server error'
+        })
+    }
+})
+
+
+userRouter.delete('/delete',async (req,res)=>{
+    try {
+        const {name} = req.body;
+        const result = await pool.query(
+    `DELETE FROM users
+     WHERE name = $1
+     RETURNING *`,
+    [name]
+);
+
+if (result.rows.length === 0) {
+    return res.status(404).json({
+        message: 'User not found'
+    });
+}
+        res.status(200).json({
+            message:'user deleted',
+            deletedUser: result.rows
+
+        })
+    } catch (error) {
         
     }
 })
+
+
+
 
 
 
